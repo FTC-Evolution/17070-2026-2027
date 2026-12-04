@@ -5,16 +5,22 @@ import com.qualcomm.robotcore.eventloop.opmode.LinearOpMode;
 import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
 
 import org.firstinspires.ftc.teamcode.subsystems.Drivetrain;
+import org.firstinspires.ftc.teamcode.subsystems.Intake;
+import org.firstinspires.ftc.teamcode.subsystems.Shooter;
 
 import java.util.Locale;
 
 @TeleOp(name = "DriveOp")
 public class DriveOp extends LinearOpMode {
     Drivetrain drivetrain;
+    Intake intake;
+    Shooter shooter;
 
     @Override
     public void runOpMode() {
         drivetrain = new Drivetrain(hardwareMap);
+        intake = new Intake(hardwareMap);
+        shooter = new Shooter(hardwareMap);
 
         // wait for calibration
         sleep(300);
@@ -38,6 +44,32 @@ public class DriveOp extends LinearOpMode {
             drivetrain.setSlowMode(gamepad1.left_bumper);
             drivetrain.fieldOrientedDrive(x, y, r);
 
+            if (gamepad2.y) {
+                intake.setSpeed(1);
+            } else if (gamepad2.a) {
+                intake.setSpeed(-1);
+            } else {
+                intake.stop();
+            }
+
+            // speeds from last year
+            if (gamepad2.right_trigger > 0.1) {
+                shooter.setVelocity(1250);
+            } else if (gamepad2.left_trigger > 0.1) {
+                shooter.setVelocity(1100);
+            } else if (gamepad2.right_bumper) {
+                shooter.setVelocity(1000);
+            } else if (gamepad2.left_bumper) {
+                shooter.setVelocity(800);
+            } else {
+                shooter.stop();
+            }
+
+            telemetry.addData("Shooter speed", shooter.getVelocity());
+            if (shooter.isReady()) {
+                telemetry.addLine("Shooter ready");
+            }
+
             Pose pose = drivetrain.getPose();
             telemetry.addData("Odo Position", String.format(Locale.US, "Pos X: %.1f, Pos Y: %.1f, Heading (deg): %.1f°",
                     pose.x(), pose.y(), Math.toDegrees(pose.heading())));
@@ -45,5 +77,7 @@ public class DriveOp extends LinearOpMode {
             telemetry.update();
         }
         drivetrain.stop();
+        intake.stop();
+        shooter.stop();
     }
 }
