@@ -1,6 +1,7 @@
 package org.firstinspires.ftc.teamcode.teleop;
 
 import org.firstinspires.ftc.teamcode.subsystems.Shooter;
+import org.firstinspires.ftc.teamcode.util.Graph;
 
 import com.qualcomm.robotcore.eventloop.opmode.LinearOpMode;
 import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
@@ -45,6 +46,9 @@ public class ShooterTest extends LinearOpMode {
             } else {
                 shooter.stop();
             }
+
+            // live graph in vscode, target is 0 while the shooter is off
+            Graph.send("Target RPM", running ? targetRPM : 0, "Actual RPM", shooter.getRPM());
 
             telemetry.addData("Running", running);
             telemetry.addData("Target RPM", targetRPM);
