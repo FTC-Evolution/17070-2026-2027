@@ -15,7 +15,8 @@ public class DriveOp extends LinearOpMode {
     Drivetrain drivetrain;
     Intake intake;
     Shooter shooter;
-
+    
+// MohammadTaha Sajedian Was Here
     @Override
     public void runOpMode() {
         drivetrain = new Drivetrain(hardwareMap);
@@ -25,7 +26,6 @@ public class DriveOp extends LinearOpMode {
         // wait for calibration
         sleep(300);
         drivetrain.setPose(new Pose(0, 0, 0));
-
         telemetry.addData("Status", "Initialized");
         telemetry.update();
         waitForStart();

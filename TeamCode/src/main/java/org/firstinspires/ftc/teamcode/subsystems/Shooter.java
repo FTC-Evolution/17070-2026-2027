@@ -37,6 +37,15 @@ public class Shooter {
         return shooterMotor.getVelocity();
     }
 
+    // ticks per rev comes from the motor type in the robot config
+    public void setRPM(double rpm) {
+        setVelocity(rpm * shooterMotor.getMotorType().getTicksPerRev() / 60);
+    }
+
+    public double getRPM() {
+        return getVelocity() * 60 / shooterMotor.getMotorType().getTicksPerRev();
+    }
+
     public boolean isReady() {
         return targetVelocity > 0 && getVelocity() >= targetVelocity;
     }
