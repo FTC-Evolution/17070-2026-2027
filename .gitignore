@@ -79,3 +79,9 @@ lint/generated/
 lint/outputs/
 lint/tmp/
 # lint/reports/
+# vscode classpath files, made by vscode.gradle (paths are per computer)
+TeamCode/.classpath
+TeamCode/.project
+.settings/
+FtcRobotController/.settings/
+TeamCode/.settings/

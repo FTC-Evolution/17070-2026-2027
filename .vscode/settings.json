@@ -1,0 +1,11 @@
+{
+    // vscode can't read android gradle projects, use TeamCode/.classpath from vscode.gradle instead
+    "java.import.gradle.enabled": false,
+    "java.gradle.buildServer.enabled": "off",
+    "java.configuration.updateBuildConfiguration": "disabled",
+    "java.import.exclusions": [
+        "**/node_modules/**",
+        "**/.metadata/**",
+        "**/FtcRobotController/**"
+    ]
+}
