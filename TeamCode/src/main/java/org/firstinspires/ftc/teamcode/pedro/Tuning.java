@@ -8,7 +8,6 @@ import org.firstinspires.ftc.teamcode.pedro.procedures.MecanumTuner;
 import org.firstinspires.ftc.teamcode.pedro.procedures.PinpointTuner;
 import org.firstinspires.ftc.teamcode.pedro.procedures.Tests;
 
-// order: mecanum, pinpoint, foresight, then tests
 public class Tuning {
     @Tuner(name = "Mecanum Tuner")
     public static Procedure mecanum() {

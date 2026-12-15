@@ -31,7 +31,6 @@ public class Constants {
         c.backRightDirection.set(DcMotorSimple.Direction.FORWARD);
     });
 
-    // offsets and directions are placeholders, run the pinpoint tuner
     public static PinpointConfig localizerConfig = new PinpointConfig(c -> {
         c.name.set("odo");
         c.podType.set(GoBildaPinpointDriver.GoBildaOdometryPods.goBILDA_4_BAR_POD);
@@ -43,8 +42,6 @@ public class Constants {
         c.offsetUnits.set(DistanceUnit.INCH);
     });
 
-    // empty until we run the foresight tuner, paste its output here
-    // paths won't work before that but driving does
     public static ForesightConfig foresightConfig = new ForesightConfig(
             c -> {
                 Controller primaryTranslationalForward = Controller.proportional(0.2897583800750499);
