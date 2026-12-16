@@ -5,6 +5,7 @@ import com.qualcomm.robotcore.eventloop.opmode.LinearOpMode;
 import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
 
 import org.firstinspires.ftc.teamcode.subsystems.Drivetrain;
+import org.firstinspires.ftc.teamcode.subsystems.Indexer;
 import org.firstinspires.ftc.teamcode.subsystems.Intake;
 import org.firstinspires.ftc.teamcode.subsystems.Shooter;
 
@@ -14,6 +15,7 @@ import java.util.Locale;
 public class DriveOp extends LinearOpMode {
     Drivetrain drivetrain;
     Intake intake;
+    Indexer indexer;
     Shooter shooter;
     
 // MohammadTaha Sajedian Was Here
@@ -21,6 +23,7 @@ public class DriveOp extends LinearOpMode {
     public void runOpMode() {
         drivetrain = new Drivetrain(hardwareMap);
         intake = new Intake(hardwareMap);
+        indexer = new Indexer(hardwareMap);
         shooter = new Shooter(hardwareMap);
 
         // wait for calibration
@@ -52,6 +55,14 @@ public class DriveOp extends LinearOpMode {
                 intake.stop();
             }
 
+            if (gamepad2.x) {
+                indexer.setSpeed(1);
+            } else if (gamepad2.b) {
+                indexer.setSpeed(-1);
+            } else {
+                indexer.stop();
+            }
+
             // speeds from last year
             if (gamepad2.right_trigger > 0.1) {
                 shooter.setVelocity(1250);
@@ -78,6 +89,7 @@ public class DriveOp extends LinearOpMode {
         }
         drivetrain.stop();
         intake.stop();
+        indexer.stop();
         shooter.stop();
     }
 }
