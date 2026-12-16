@@ -27,7 +27,7 @@ public class PedroAuto extends LinearOpMode {
 
     @Override
     public void runOpMode() {
-        follower = Constants.createFollower(hardwareMap);
+        follower = Constants.create(hardwareMap);
 
         // wait for calibration
         sleep(300);

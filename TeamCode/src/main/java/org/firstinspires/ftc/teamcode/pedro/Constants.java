@@ -80,7 +80,7 @@ public class Constants {
         return new Foresight(foresightConfig);
     }
 
-    public static Follower createFollower(HardwareMap hardwareMap) {
+    public static Follower create(HardwareMap hardwareMap) {
         return new Follower(localizer(hardwareMap), drivetrain(hardwareMap), algorithm());
     }
 }
