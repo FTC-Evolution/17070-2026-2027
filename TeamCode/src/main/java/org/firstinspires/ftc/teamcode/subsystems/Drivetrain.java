@@ -33,8 +33,17 @@ public class Drivetrain {
 
     // x = strafe right, y = forward, r = turn right, like the gamepad sticks
     public void fieldOrientedDrive(double x, double y, double r) {
+        drive(x, y, r, true);
+    }
+
+    public void robotOrientedDrive(double x, double y, double r) {
+        drive(x, y, r, false);
+    }
+
+    private void drive(double x, double y, double r, boolean fieldOriented) {
         x = x * 1.1;
-        DrivePowers powers = ManualDrive.fieldCentric(new DrivePowers(y, -x, -r), odo.pose().heading());
+        double heading = fieldOriented ? odo.pose().heading() : 0;
+        DrivePowers powers = ManualDrive.fieldCentric(new DrivePowers(y, -x, -r), heading);
         if (slowMode) {
             powers = new DrivePowers(powers.forward() / 2, powers.strafe() / 2, powers.turn() / 2);
         }

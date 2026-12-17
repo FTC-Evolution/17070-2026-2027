@@ -24,6 +24,8 @@ public class DriveOp extends LinearOpMode {
         telemetry.addData("Status", "Initialized");
         telemetry.update();
         boolean intakeJammed = false;
+        boolean fieldCentric = true;
+        double velocityTrim = 0;
         waitForStart();
 
         while (opModeIsActive()) {
@@ -36,9 +38,27 @@ public class DriveOp extends LinearOpMode {
             if (gamepad1.options) {
                 robot.drivetrain.resetHeading();
             }
+            if (gamepad1.shareWasPressed()) {
+                robot.drivetrain.setPose(RobotConstants.RESET_POSE);
+            }
+            if (gamepad1.aWasPressed()) {
+                fieldCentric = !fieldCentric;
+            }
 
             robot.drivetrain.setSlowMode(gamepad1.left_bumper);
-            robot.drivetrain.fieldOrientedDrive(x, y, r);
+            if (fieldCentric) {
+                robot.drivetrain.fieldOrientedDrive(x, y, r);
+            } else {
+                robot.drivetrain.robotOrientedDrive(x, y, r);
+            }
+
+            if (gamepad1.dpadUpWasPressed()) {
+                velocityTrim += RobotConstants.SHOT_TRIM_STEP;
+            }
+            if (gamepad1.dpadDownWasPressed()) {
+                velocityTrim -= RobotConstants.SHOT_TRIM_STEP;
+            }
+            velocityTrim = Math.max(velocityTrim, -RobotConstants.SHOT_LEFT_BUMPER);
 
             if (gamepad2.y && !intakeJammed) {
                 robot.intake.setSpeed(1);
@@ -62,13 +82,13 @@ public class DriveOp extends LinearOpMode {
                 robot.scoring.clearJam();
             } else if (!robot.scoring.isBusy()) {
                 if (gamepad2.right_trigger > 0.1) {
-                    robot.scoring.fire(RobotConstants.SHOT_RIGHT_TRIGGER);
+                    robot.scoring.fire(RobotConstants.SHOT_RIGHT_TRIGGER + velocityTrim);
                 } else if (gamepad2.left_trigger > 0.1) {
-                    robot.scoring.fire(RobotConstants.SHOT_LEFT_TRIGGER);
+                    robot.scoring.fire(RobotConstants.SHOT_LEFT_TRIGGER + velocityTrim);
                 } else if (gamepad2.right_bumper) {
-                    robot.scoring.fire(RobotConstants.SHOT_RIGHT_BUMPER);
+                    robot.scoring.fire(RobotConstants.SHOT_RIGHT_BUMPER + velocityTrim);
                 } else if (gamepad2.left_bumper) {
-                    robot.scoring.fire(RobotConstants.SHOT_LEFT_BUMPER);
+                    robot.scoring.fire(RobotConstants.SHOT_LEFT_BUMPER + velocityTrim);
                 }
             }
 
@@ -81,6 +101,8 @@ public class DriveOp extends LinearOpMode {
             telemetry.addData("Odo Position", String.format(Locale.US, "Pos X: %.1f, Pos Y: %.1f, Heading (deg): %.1f°",
                     pose.x(), pose.y(), Math.toDegrees(pose.heading())));
             telemetry.addData("Slow mode", robot.drivetrain.isSlowMode());
+            telemetry.addData("Drive mode", fieldCentric ? "Field" : "Robot");
+            telemetry.addData("Shot trim", velocityTrim);
             telemetry.update();
         }
         robot.stopAll();
