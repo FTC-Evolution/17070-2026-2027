@@ -3,6 +3,7 @@ package org.firstinspires.ftc.teamcode.teleop;
 import com.pedropathing.math.Pose;
 import com.qualcomm.robotcore.eventloop.opmode.LinearOpMode;
 import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
+import com.qualcomm.robotcore.util.ElapsedTime;
 
 import org.firstinspires.ftc.teamcode.Robot;
 import org.firstinspires.ftc.teamcode.RobotConstants;
@@ -26,9 +27,13 @@ public class DriveOp extends LinearOpMode {
         boolean intakeJammed = false;
         boolean fieldCentric = true;
         double velocityTrim = 0;
+        ElapsedTime loopTimer = new ElapsedTime();
         waitForStart();
 
         while (opModeIsActive()) {
+            double loopMs = loopTimer.milliseconds();
+            loopTimer.reset();
+
             robot.update();
 
             double y = -gamepad1.left_stick_y;
@@ -92,7 +97,11 @@ public class DriveOp extends LinearOpMode {
                 }
             }
 
-            telemetry.addData("Shooter speed", robot.shooter.getVelocity());
+            telemetry.addData("Battery", "%.1f V", robot.getBatteryVoltage());
+            telemetry.addData("Loop", "%.1f ms", loopMs);
+            telemetry.addData("Scoring", robot.scoring.getState());
+            telemetry.addData("Shooter RPM", "%.0f / %.0f (err %.0f)",
+                    robot.shooter.getRPM(), robot.shooter.getTargetRPM(), robot.shooter.getRPMError());
             if (robot.shooter.isReady()) {
                 telemetry.addLine("Shooter ready");
             }

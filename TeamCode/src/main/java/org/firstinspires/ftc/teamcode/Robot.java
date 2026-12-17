@@ -1,6 +1,7 @@
 package org.firstinspires.ftc.teamcode;
 
 import com.qualcomm.robotcore.hardware.HardwareMap;
+import com.qualcomm.robotcore.hardware.VoltageSensor;
 
 import org.firstinspires.ftc.teamcode.subsystems.Drivetrain;
 import org.firstinspires.ftc.teamcode.subsystems.Indexer;
@@ -19,12 +20,21 @@ public class Robot {
     public final Shooter shooter;
     public final Scoring scoring;
 
+    private final VoltageSensor voltageSensor;
+
     public Robot(HardwareMap hardwareMap) {
         drivetrain = new Drivetrain(hardwareMap);
         intake = new Intake(hardwareMap);
         indexer = new Indexer(hardwareMap);
         shooter = new Shooter(hardwareMap);
         scoring = new Scoring(shooter, indexer);
+        voltageSensor = hardwareMap.voltageSensor.iterator().hasNext()
+                ? hardwareMap.voltageSensor.iterator().next()
+                : null;
+    }
+
+    public double getBatteryVoltage() {
+        return voltageSensor == null ? 0 : voltageSensor.getVoltage();
     }
 
     // call once per loop

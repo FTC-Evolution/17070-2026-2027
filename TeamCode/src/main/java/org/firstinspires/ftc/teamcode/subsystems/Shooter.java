@@ -43,6 +43,14 @@ public class Shooter {
         return ticksToRpm(getVelocity());
     }
 
+    public double getTargetRPM() {
+        return ticksToRpm(targetVelocity);
+    }
+
+    public double getRPMError() {
+        return getTargetRPM() - getRPM();
+    }
+
     public boolean isReady() {
         return targetVelocity > 0 && getVelocity() >= targetVelocity - rpmToTicks(RobotConstants.SHOOTER_READY_TOLERANCE_RPM);
     }
