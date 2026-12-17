@@ -4,6 +4,7 @@ import com.pedropathing.math.Pose;
 import com.qualcomm.robotcore.eventloop.opmode.LinearOpMode;
 import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
 
+import org.firstinspires.ftc.teamcode.RobotConstants;
 import org.firstinspires.ftc.teamcode.subsystems.Drivetrain;
 import org.firstinspires.ftc.teamcode.subsystems.Indexer;
 import org.firstinspires.ftc.teamcode.subsystems.Intake;
@@ -74,13 +75,13 @@ public class DriveOp extends LinearOpMode {
                 scoring.clearJam();
             } else if (!scoring.isBusy()) {
                 if (gamepad2.right_trigger > 0.1) {
-                    scoring.fire(1250);
+                    scoring.fire(RobotConstants.SHOT_RIGHT_TRIGGER);
                 } else if (gamepad2.left_trigger > 0.1) {
-                    scoring.fire(1100);
+                    scoring.fire(RobotConstants.SHOT_LEFT_TRIGGER);
                 } else if (gamepad2.right_bumper) {
-                    scoring.fire(1000);
+                    scoring.fire(RobotConstants.SHOT_RIGHT_BUMPER);
                 } else if (gamepad2.left_bumper) {
-                    scoring.fire(800);
+                    scoring.fire(RobotConstants.SHOT_LEFT_BUMPER);
                 }
             }
 

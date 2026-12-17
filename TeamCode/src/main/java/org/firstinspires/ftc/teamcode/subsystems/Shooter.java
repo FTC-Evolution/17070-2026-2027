@@ -4,15 +4,9 @@ import com.qualcomm.robotcore.hardware.DcMotor;
 import com.qualcomm.robotcore.hardware.DcMotorEx;
 import com.qualcomm.robotcore.hardware.HardwareMap;
 
-public class Shooter {
-    // pidf from last year, retune for the new shooter
-    public static final double P = 90;
-    public static final double I = 1.9;
-    public static final double D = 0.5;
-    public static final double F = 2.5;
-    // close enough to target to shoot
-    public static final double READY_TOLERANCE_RPM = 50;
+import org.firstinspires.ftc.teamcode.RobotConstants;
 
+public class Shooter {
     private final DcMotorEx shooterMotor;
     private double targetVelocity = 0;
 
@@ -22,7 +16,8 @@ public class Shooter {
         shooterMotor.setDirection(DcMotor.Direction.FORWARD);
         shooterMotor.setMode(DcMotor.RunMode.STOP_AND_RESET_ENCODER);
         shooterMotor.setMode(DcMotor.RunMode.RUN_USING_ENCODER);
-        shooterMotor.setVelocityPIDFCoefficients(P, I, D, F);
+        shooterMotor.setVelocityPIDFCoefficients(RobotConstants.SHOOTER_P, RobotConstants.SHOOTER_I,
+                RobotConstants.SHOOTER_D, RobotConstants.SHOOTER_F);
     }
 
     // ticks per second
@@ -49,7 +44,7 @@ public class Shooter {
     }
 
     public boolean isReady() {
-        return targetVelocity > 0 && getVelocity() >= targetVelocity - rpmToTicks(READY_TOLERANCE_RPM);
+        return targetVelocity > 0 && getVelocity() >= targetVelocity - rpmToTicks(RobotConstants.SHOOTER_READY_TOLERANCE_RPM);
     }
 
     private double rpmToTicks(double rpm) {

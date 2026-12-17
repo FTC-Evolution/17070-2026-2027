@@ -5,11 +5,9 @@ import com.qualcomm.robotcore.hardware.DcMotorEx;
 import com.qualcomm.robotcore.hardware.HardwareMap;
 
 import org.firstinspires.ftc.robotcore.external.navigation.CurrentUnit;
+import org.firstinspires.ftc.teamcode.RobotConstants;
 
 public class Indexer {
-    // powered and drawing this much means a ball is jammed (0 if current sensing isn't available)
-    private static final double STALL_CURRENT_AMPS = 4.0;
-
     private final DcMotorEx indexerMotor;
 
     public Indexer(HardwareMap hardwareMap) {
@@ -29,6 +27,6 @@ public class Indexer {
 
     public boolean isStalled() {
         return indexerMotor.getPower() > 0
-                && indexerMotor.getCurrent(CurrentUnit.AMPS) >= STALL_CURRENT_AMPS;
+                && indexerMotor.getCurrent(CurrentUnit.AMPS) >= RobotConstants.STALL_CURRENT_AMPS;
     }
 }

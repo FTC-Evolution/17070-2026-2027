@@ -10,6 +10,7 @@ import com.qualcomm.robotcore.eventloop.opmode.Autonomous;
 import com.qualcomm.robotcore.eventloop.opmode.LinearOpMode;
 import com.qualcomm.robotcore.util.ElapsedTime;
 
+import org.firstinspires.ftc.teamcode.RobotConstants;
 import org.firstinspires.ftc.teamcode.pedro.Constants;
 
 import java.util.Locale;
@@ -20,8 +21,6 @@ public class PedroAuto extends LinearOpMode {
     static final Pose START = new Pose(0, 0, 0);
     static final Pose FORWARD = new Pose(24, 0, 0);
     static final Pose SIDE = new Pose(24, 24, Math.toRadians(90));
-
-    static final double PATH_TIMEOUT = 5.0;
 
     Follower follower;
 
@@ -60,7 +59,7 @@ public class PedroAuto extends LinearOpMode {
     private void followPath(Path path, String name) {
         ElapsedTime timer = new ElapsedTime();
         follower.follow(path);
-        while (opModeIsActive() && follower.isBusy() && timer.seconds() < PATH_TIMEOUT) {
+        while (opModeIsActive() && follower.isBusy() && timer.seconds() < RobotConstants.PATH_TIMEOUT_SECONDS) {
             follower.update();
             telemetryPose(name);
             telemetry.addData("Completion", "%.0f%%", follower.completion() * 100);

@@ -5,11 +5,9 @@ import com.qualcomm.robotcore.hardware.DcMotorEx;
 import com.qualcomm.robotcore.hardware.HardwareMap;
 
 import org.firstinspires.ftc.robotcore.external.navigation.CurrentUnit;
+import org.firstinspires.ftc.teamcode.RobotConstants;
 
 public class Intake {
-    // powered and drawing this much means a ball is jammed (0 if current sensing isn't available)
-    private static final double STALL_CURRENT_AMPS = 4.0;
-
     private final DcMotorEx intakeMotor;
 
     public Intake(HardwareMap hardwareMap) {
@@ -28,6 +26,6 @@ public class Intake {
 
     public boolean isStalled() {
         return intakeMotor.getPower() > 0
-                && intakeMotor.getCurrent(CurrentUnit.AMPS) >= STALL_CURRENT_AMPS;
+                && intakeMotor.getCurrent(CurrentUnit.AMPS) >= RobotConstants.STALL_CURRENT_AMPS;
     }
 }

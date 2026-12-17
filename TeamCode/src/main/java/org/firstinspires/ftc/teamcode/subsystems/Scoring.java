@@ -2,6 +2,8 @@ package org.firstinspires.ftc.teamcode.subsystems;
 
 import com.qualcomm.robotcore.util.ElapsedTime;
 
+import org.firstinspires.ftc.teamcode.RobotConstants;
+
 /**
  * Runs one shot: spins the shooter up, waits until it is at speed, then runs the indexer
  * long enough to feed the balls through. Call {@link #update()} every loop.
@@ -13,9 +15,6 @@ public class Scoring {
         FEEDING,
         JAMMED
     }
-
-    private static final double SPIN_UP_TIMEOUT_SECONDS = 2.0;
-    private static final double FEED_SECONDS = 1.0;
 
     private final Shooter shooter;
     private final Indexer indexer;
@@ -43,7 +42,7 @@ public class Scoring {
                     indexer.setSpeed(1);
                     state = State.FEEDING;
                     timer.reset();
-                } else if (timer.seconds() >= SPIN_UP_TIMEOUT_SECONDS) {
+                } else if (timer.seconds() >= RobotConstants.SPIN_UP_TIMEOUT_SECONDS) {
                     // never reached speed, don't feed
                     stop();
                 }
@@ -53,7 +52,7 @@ public class Scoring {
                     // jammed: stop feeding so the motor doesn't burn, wait for the driver to let go
                     stop();
                     state = State.JAMMED;
-                } else if (timer.seconds() >= FEED_SECONDS) {
+                } else if (timer.seconds() >= RobotConstants.FEED_SECONDS) {
                     stop();
                 }
                 break;
