@@ -7,6 +7,7 @@ import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
 import org.firstinspires.ftc.teamcode.subsystems.Drivetrain;
 import org.firstinspires.ftc.teamcode.subsystems.Indexer;
 import org.firstinspires.ftc.teamcode.subsystems.Intake;
+import org.firstinspires.ftc.teamcode.subsystems.Scoring;
 import org.firstinspires.ftc.teamcode.subsystems.Shooter;
 
 import java.util.Locale;
@@ -17,6 +18,7 @@ public class DriveOp extends LinearOpMode {
     Intake intake;
     Indexer indexer;
     Shooter shooter;
+    Scoring scoring;
     
 // MohammadTaha Sajedian Was Here
     @Override
@@ -25,6 +27,7 @@ public class DriveOp extends LinearOpMode {
         intake = new Intake(hardwareMap);
         indexer = new Indexer(hardwareMap);
         shooter = new Shooter(hardwareMap);
+        scoring = new Scoring(shooter, indexer);
 
         // wait for calibration
         sleep(300);
@@ -35,6 +38,7 @@ public class DriveOp extends LinearOpMode {
 
         while (opModeIsActive()) {
             drivetrain.update();
+            scoring.update();
 
             double y = -gamepad1.left_stick_y;
             double x = gamepad1.left_stick_x;
@@ -55,25 +59,17 @@ public class DriveOp extends LinearOpMode {
                 intake.stop();
             }
 
-            if (gamepad2.x) {
-                indexer.setSpeed(1);
-            } else if (gamepad2.b) {
-                indexer.setSpeed(-1);
-            } else {
-                indexer.stop();
-            }
-
-            // speeds from last year
-            if (gamepad2.right_trigger > 0.1) {
-                shooter.setVelocity(1250);
-            } else if (gamepad2.left_trigger > 0.1) {
-                shooter.setVelocity(1100);
-            } else if (gamepad2.right_bumper) {
-                shooter.setVelocity(1000);
-            } else if (gamepad2.left_bumper) {
-                shooter.setVelocity(800);
-            } else {
-                shooter.stop();
+            // hold a shot button to keep firing: spin up, then feed when ready
+            if (!scoring.isBusy()) {
+                if (gamepad2.right_trigger > 0.1) {
+                    scoring.fire(1250);
+                } else if (gamepad2.left_trigger > 0.1) {
+                    scoring.fire(1100);
+                } else if (gamepad2.right_bumper) {
+                    scoring.fire(1000);
+                } else if (gamepad2.left_bumper) {
+                    scoring.fire(800);
+                }
             }
 
             telemetry.addData("Shooter speed", shooter.getVelocity());
@@ -89,7 +85,6 @@ public class DriveOp extends LinearOpMode {
         }
         drivetrain.stop();
         intake.stop();
-        indexer.stop();
-        shooter.stop();
+        scoring.stop();
     }
 }
