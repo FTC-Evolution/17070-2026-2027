@@ -10,6 +10,8 @@ public class Shooter {
     public static final double I = 1.9;
     public static final double D = 0.5;
     public static final double F = 2.5;
+    // close enough to target to shoot
+    public static final double READY_TOLERANCE_RPM = 50;
 
     private final DcMotorEx shooterMotor;
     private double targetVelocity = 0;
@@ -39,14 +41,22 @@ public class Shooter {
 
     // ticks per rev comes from the motor type in the robot config
     public void setRPM(double rpm) {
-        setVelocity(rpm * shooterMotor.getMotorType().getTicksPerRev() / 60);
+        setVelocity(rpmToTicks(rpm));
     }
 
     public double getRPM() {
-        return getVelocity() * 60 / shooterMotor.getMotorType().getTicksPerRev();
+        return ticksToRpm(getVelocity());
     }
 
     public boolean isReady() {
-        return targetVelocity > 0 && getVelocity() >= targetVelocity;
+        return targetVelocity > 0 && getVelocity() >= targetVelocity - rpmToTicks(READY_TOLERANCE_RPM);
+    }
+
+    private double rpmToTicks(double rpm) {
+        return rpm * shooterMotor.getMotorType().getTicksPerRev() / 60;
+    }
+
+    private double ticksToRpm(double ticks) {
+        return ticks * 60 / shooterMotor.getMotorType().getTicksPerRev();
     }
 }

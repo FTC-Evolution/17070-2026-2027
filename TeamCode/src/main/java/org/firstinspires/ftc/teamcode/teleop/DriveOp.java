@@ -34,6 +34,7 @@ public class DriveOp extends LinearOpMode {
         drivetrain.setPose(new Pose(0, 0, 0));
         telemetry.addData("Status", "Initialized");
         telemetry.update();
+        boolean intakeJammed = false;
         waitForStart();
 
         while (opModeIsActive()) {
@@ -51,16 +52,27 @@ public class DriveOp extends LinearOpMode {
             drivetrain.setSlowMode(gamepad1.left_bumper);
             drivetrain.fieldOrientedDrive(x, y, r);
 
-            if (gamepad2.y) {
+            if (gamepad2.y && !intakeJammed) {
                 intake.setSpeed(1);
             } else if (gamepad2.a) {
                 intake.setSpeed(-1);
             } else {
                 intake.stop();
             }
+            if (intake.isStalled()) {
+                intake.stop();
+                intakeJammed = true;
+            }
+            if (!gamepad2.y) {
+                intakeJammed = false;
+            }
 
             // hold a shot button to keep firing: spin up, then feed when ready
-            if (!scoring.isBusy()) {
+            boolean fireHeld = gamepad2.right_trigger > 0.1 || gamepad2.left_trigger > 0.1
+                    || gamepad2.right_bumper || gamepad2.left_bumper;
+            if (!fireHeld) {
+                scoring.clearJam();
+            } else if (!scoring.isBusy()) {
                 if (gamepad2.right_trigger > 0.1) {
                     scoring.fire(1250);
                 } else if (gamepad2.left_trigger > 0.1) {
