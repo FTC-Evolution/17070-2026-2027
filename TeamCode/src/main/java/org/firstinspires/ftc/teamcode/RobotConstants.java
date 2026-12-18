@@ -2,10 +2,6 @@ package org.firstinspires.ftc.teamcode;
 
 import com.pedropathing.math.Pose;
 
-/**
- * Every tunable value in one place so it can be changed at the field
- * without digging through OpModes.
- */
 public final class RobotConstants {
     private RobotConstants() {
     }

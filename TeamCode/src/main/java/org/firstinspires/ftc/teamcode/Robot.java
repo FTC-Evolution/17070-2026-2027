@@ -9,10 +9,7 @@ import org.firstinspires.ftc.teamcode.subsystems.Intake;
 import org.firstinspires.ftc.teamcode.subsystems.Scoring;
 import org.firstinspires.ftc.teamcode.subsystems.Shooter;
 
-/**
- * Owns every subsystem so OpModes share the same setup, update loop and shutdown.
- * (Autos use the Pedro Follower instead of the Drivetrain subsystem for driving.)
- */
+
 public class Robot {
     public final Drivetrain drivetrain;
     public final Intake intake;
@@ -28,13 +25,19 @@ public class Robot {
         indexer = new Indexer(hardwareMap);
         shooter = new Shooter(hardwareMap);
         scoring = new Scoring(shooter, indexer);
-        voltageSensor = hardwareMap.voltageSensor.iterator().hasNext()
-                ? hardwareMap.voltageSensor.iterator().next()
-                : null;
+        if (hardwareMap.voltageSensor.iterator().hasNext()) {
+            voltageSensor = hardwareMap.voltageSensor.iterator().next();
+        } else {
+            voltageSensor = null;
+        }
     }
 
     public double getBatteryVoltage() {
-        return voltageSensor == null ? 0 : voltageSensor.getVoltage();
+        if (voltageSensor == null) {
+            return 0;
+        } else {
+            return voltageSensor.getVoltage();
+        }
     }
 
     // call once per loop

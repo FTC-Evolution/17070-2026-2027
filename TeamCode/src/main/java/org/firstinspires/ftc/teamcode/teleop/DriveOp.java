@@ -14,7 +14,7 @@ import java.util.Locale;
 public class DriveOp extends LinearOpMode {
     Robot robot;
 
-// MohammadTaha Sajedian Was Here
+// Ilia  Sajedian Was Here
     @Override
     public void runOpMode() {
         robot = new Robot(hardwareMap);
@@ -24,10 +24,13 @@ public class DriveOp extends LinearOpMode {
         robot.drivetrain.setPose(new Pose(0, 0, 0));
         telemetry.addData("Status", "Initialized");
         telemetry.update();
+
         boolean intakeJammed = false;
         boolean fieldCentric = true;
         double velocityTrim = 0;
+
         ElapsedTime loopTimer = new ElapsedTime();
+
         waitForStart();
 
         while (opModeIsActive()) {
@@ -40,6 +43,7 @@ public class DriveOp extends LinearOpMode {
             double x = gamepad1.left_stick_x;
             double r = gamepad1.right_stick_x;
 
+            // util
             if (gamepad1.options) {
                 robot.drivetrain.resetHeading();
             }
@@ -50,6 +54,7 @@ public class DriveOp extends LinearOpMode {
                 fieldCentric = !fieldCentric;
             }
 
+            // field orient to robo t orient
             robot.drivetrain.setSlowMode(gamepad1.left_bumper);
             if (fieldCentric) {
                 robot.drivetrain.fieldOrientedDrive(x, y, r);
@@ -57,6 +62,7 @@ public class DriveOp extends LinearOpMode {
                 robot.drivetrain.robotOrientedDrive(x, y, r);
             }
 
+            // pour ajuster la vitesse de tir
             if (gamepad1.dpadUpWasPressed()) {
                 velocityTrim += RobotConstants.SHOT_TRIM_STEP;
             }
@@ -65,6 +71,7 @@ public class DriveOp extends LinearOpMode {
             }
             velocityTrim = Math.max(velocityTrim, -RobotConstants.SHOT_LEFT_BUMPER);
 
+            // jam
             if (gamepad2.y && !intakeJammed) {
                 robot.intake.setSpeed(1);
             } else if (gamepad2.a) {
@@ -72,6 +79,8 @@ public class DriveOp extends LinearOpMode {
             } else {
                 robot.intake.stop();
             }
+
+            // stall
             if (robot.intake.isStalled()) {
                 robot.intake.stop();
                 intakeJammed = true;
@@ -81,18 +90,22 @@ public class DriveOp extends LinearOpMode {
             }
 
             // hold a shot button to keep firing: spin up, then feed when ready
-            boolean fireHeld = gamepad2.right_trigger > 0.1 || gamepad2.left_trigger > 0.1
-                    || gamepad2.right_bumper || gamepad2.left_bumper;
-            if (!fireHeld) {
+            boolean rightTriggerHeld = gamepad2.right_trigger > 0.1;
+            boolean leftTriggerHeld = gamepad2.left_trigger > 0.1;
+            boolean rightBumperHeld = gamepad2.right_bumper;
+            boolean leftBumperHeld = gamepad2.left_bumper;
+            boolean shotHeld = rightTriggerHeld || leftTriggerHeld || rightBumperHeld || leftBumperHeld;
+
+            if (!shotHeld) {
                 robot.scoring.clearJam();
             } else if (!robot.scoring.isBusy()) {
-                if (gamepad2.right_trigger > 0.1) {
+                if (rightTriggerHeld) {
                     robot.scoring.fire(RobotConstants.SHOT_RIGHT_TRIGGER + velocityTrim);
-                } else if (gamepad2.left_trigger > 0.1) {
+                } else if (leftTriggerHeld) {
                     robot.scoring.fire(RobotConstants.SHOT_LEFT_TRIGGER + velocityTrim);
-                } else if (gamepad2.right_bumper) {
+                } else if (rightBumperHeld) {
                     robot.scoring.fire(RobotConstants.SHOT_RIGHT_BUMPER + velocityTrim);
-                } else if (gamepad2.left_bumper) {
+                } else if (leftBumperHeld) {
                     robot.scoring.fire(RobotConstants.SHOT_LEFT_BUMPER + velocityTrim);
                 }
             }

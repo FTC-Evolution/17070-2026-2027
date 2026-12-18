@@ -8,6 +8,7 @@ import org.firstinspires.ftc.robotcore.external.navigation.CurrentUnit;
 import org.firstinspires.ftc.teamcode.RobotConstants;
 
 public class Indexer {
+
     private final DcMotorEx indexerMotor;
 
     public Indexer(HardwareMap hardwareMap) {
