@@ -61,10 +61,10 @@ public class DriveOp extends LinearOpMode {
             }
 
             // dpad nudges every shot speed up or down
-            if (gamepad1.dpadUpWasPressed()) {
+            if (gamepad2.dpadUpWasPressed()) {
                 velocityTrim += RobotConstants.SHOT_TRIM_STEP;
             }
-            if (gamepad1.dpadDownWasPressed()) {
+            if (gamepad2.dpadDownWasPressed()) {
                 velocityTrim -= RobotConstants.SHOT_TRIM_STEP;
             }
             velocityTrim = Math.max(velocityTrim, -RobotConstants.SHOT_LEFT_BUMPER);
