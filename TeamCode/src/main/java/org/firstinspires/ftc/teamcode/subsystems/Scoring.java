@@ -28,13 +28,16 @@ public class Scoring {
         shooter.setVelocity(velocity);
         if (state == State.IDLE) {
             state = State.SPIN_UP;
+            timer.reset();
         }
     }
 
     public void update() {
         switch (state) {
             case SPIN_UP:
-                if (shooter.isReady()) {
+                // low battery or a pidf that needs tuning can leave it just under speed forever,
+                // so after a while shoot with what we have
+                if (shooter.isReady() || timer.seconds() >= RobotConstants.SPIN_UP_TIMEOUT_SECONDS) {
                     indexer.setSpeed(1);
                     state = State.FEEDING;
                     timer.reset();
@@ -45,6 +48,7 @@ public class Scoring {
                 if (timer.seconds() >= RobotConstants.FEED_SECONDS) {
                     indexer.stop();
                     state = State.SPIN_UP;
+                    timer.reset();
                 }
                 break;
             case IDLE:

@@ -14,6 +14,8 @@ public final class RobotConstants {
 
     // close enough to target speed to count as ready to feed
     public static final double SHOOTER_READY_TOLERANCE_RPM = 50;
+    // shoot anyway if it still isn't ready after this long
+    public static final double SPIN_UP_TIMEOUT_SECONDS = 2.0;
 
     // shot speeds in ticks per second, from last year
     public static final double SHOT_RIGHT_TRIGGER = 1250;
