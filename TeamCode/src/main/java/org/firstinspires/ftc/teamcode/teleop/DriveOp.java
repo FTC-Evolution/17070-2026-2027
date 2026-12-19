@@ -42,7 +42,7 @@ public class DriveOp extends LinearOpMode {
             double x = gamepad1.left_stick_x;
             double r = gamepad1.right_stick_x;
 
-            // util
+            // options resets heading, share resets the whole pose, a switches field/robot oriented
             if (gamepad1.options) {
                 robot.drivetrain.resetHeading();
             }
@@ -53,7 +53,6 @@ public class DriveOp extends LinearOpMode {
                 fieldCentric = !fieldCentric;
             }
 
-            // field orient to robo t orient
             robot.drivetrain.setSlowMode(gamepad1.left_bumper);
             if (fieldCentric) {
                 robot.drivetrain.fieldOrientedDrive(x, y, r);
@@ -61,7 +60,7 @@ public class DriveOp extends LinearOpMode {
                 robot.drivetrain.robotOrientedDrive(x, y, r);
             }
 
-            // pour ajuster la vitesse de tir
+            // dpad nudges every shot speed up or down
             if (gamepad1.dpadUpWasPressed()) {
                 velocityTrim += RobotConstants.SHOT_TRIM_STEP;
             }
