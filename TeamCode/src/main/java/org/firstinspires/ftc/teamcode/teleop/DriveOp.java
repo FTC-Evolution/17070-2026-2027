@@ -78,23 +78,21 @@ public class DriveOp extends LinearOpMode {
                 robot.intake.stop();
             }
 
-            // hold a shot button to keep firing: spin up, then feed when ready
-            boolean rightTriggerHeld = gamepad2.right_trigger > 0.1;
-            boolean leftTriggerHeld = gamepad2.left_trigger > 0.1;
-            boolean rightBumperHeld = gamepad2.right_bumper;
-            boolean leftBumperHeld = gamepad2.left_bumper;
-            boolean shotHeld = rightTriggerHeld || leftTriggerHeld || rightBumperHeld || leftBumperHeld;
-
-            if (shotHeld && !robot.scoring.isBusy()) {
-                if (rightTriggerHeld) {
-                    robot.scoring.fire(RobotConstants.SHOT_RIGHT_TRIGGER + velocityTrim);
-                } else if (leftTriggerHeld) {
-                    robot.scoring.fire(RobotConstants.SHOT_LEFT_TRIGGER + velocityTrim);
-                } else if (rightBumperHeld) {
-                    robot.scoring.fire(RobotConstants.SHOT_RIGHT_BUMPER + velocityTrim);
-                } else if (leftBumperHeld) {
-                    robot.scoring.fire(RobotConstants.SHOT_LEFT_BUMPER + velocityTrim);
-                }
+            // hold a shot button to shoot, let go to stop
+            double shot = 0;
+            if (gamepad2.right_trigger > 0.1) {
+                shot = RobotConstants.SHOT_RIGHT_TRIGGER;
+            } else if (gamepad2.left_trigger > 0.1) {
+                shot = RobotConstants.SHOT_LEFT_TRIGGER;
+            } else if (gamepad2.right_bumper) {
+                shot = RobotConstants.SHOT_RIGHT_BUMPER;
+            } else if (gamepad2.left_bumper) {
+                shot = RobotConstants.SHOT_LEFT_BUMPER;
+            }
+            if (shot > 0) {
+                robot.scoring.fire(shot + velocityTrim);
+            } else {
+                robot.scoring.stop();
             }
 
             telemetry.addData("Battery", "%.1f V", robot.getBatteryVoltage());

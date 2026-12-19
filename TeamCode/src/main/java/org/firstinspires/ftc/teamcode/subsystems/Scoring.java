@@ -4,10 +4,7 @@ import com.qualcomm.robotcore.util.ElapsedTime;
 
 import org.firstinspires.ftc.teamcode.RobotConstants;
 
-/**
- * Runs one shot: spins the shooter up, waits until it is at speed, then runs the indexer
- * long enough to feed the balls through. Call {@link #update()} every loop.
- */
+// hold to shoot: spins the shooter up, feeds when it's at speed, then lets it get back up to speed before feeding again
 public class Scoring {
     public enum State {
         IDLE,
@@ -26,12 +23,12 @@ public class Scoring {
         this.indexer = indexer;
     }
 
-    // starts a shot at the given shooter velocity (ticks per second)
+    // call every loop while a shot button is held, velocity in ticks per second
     public void fire(double velocity) {
         shooter.setVelocity(velocity);
-        indexer.stop();
-        state = State.SPIN_UP;
-        timer.reset();
+        if (state == State.IDLE) {
+            state = State.SPIN_UP;
+        }
     }
 
     public void update() {
@@ -41,14 +38,13 @@ public class Scoring {
                     indexer.setSpeed(1);
                     state = State.FEEDING;
                     timer.reset();
-                } else if (timer.seconds() >= RobotConstants.SPIN_UP_TIMEOUT_SECONDS) {
-                    // never reached speed, don't feed
-                    stop();
                 }
                 break;
             case FEEDING:
+                // shooting slows the flywheel down, wait for it to recover before the next ones
                 if (timer.seconds() >= RobotConstants.FEED_SECONDS) {
-                    stop();
+                    indexer.stop();
+                    state = State.SPIN_UP;
                 }
                 break;
             case IDLE:
@@ -57,6 +53,7 @@ public class Scoring {
         }
     }
 
+    // call when the shot button is let go
     public void stop() {
         indexer.stop();
         shooter.stop();

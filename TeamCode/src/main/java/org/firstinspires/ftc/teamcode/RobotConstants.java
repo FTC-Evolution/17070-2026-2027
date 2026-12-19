@@ -27,7 +27,6 @@ public final class RobotConstants {
     public static final Pose RESET_POSE = new Pose(0, 0, 0);
 
     // Shot timing
-    public static final double SPIN_UP_TIMEOUT_SECONDS = 2.0;
     public static final double FEED_SECONDS = 1.0;
 
     // Autonomous
