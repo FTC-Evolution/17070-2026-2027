@@ -25,7 +25,6 @@ public class DriveOp extends LinearOpMode {
         telemetry.addData("Status", "Initialized");
         telemetry.update();
 
-        boolean intakeJammed = false;
         boolean fieldCentric = true;
         double velocityTrim = 0;
 
@@ -71,22 +70,12 @@ public class DriveOp extends LinearOpMode {
             }
             velocityTrim = Math.max(velocityTrim, -RobotConstants.SHOT_LEFT_BUMPER);
 
-            // jam
-            if (gamepad2.y && !intakeJammed) {
+            if (gamepad2.y) {
                 robot.intake.setSpeed(1);
             } else if (gamepad2.a) {
                 robot.intake.setSpeed(-1);
             } else {
                 robot.intake.stop();
-            }
-
-            // stall
-            if (robot.intake.isStalled()) {
-                robot.intake.stop();
-                intakeJammed = true;
-            }
-            if (!gamepad2.y) {
-                intakeJammed = false;
             }
 
             // hold a shot button to keep firing: spin up, then feed when ready
@@ -96,9 +85,7 @@ public class DriveOp extends LinearOpMode {
             boolean leftBumperHeld = gamepad2.left_bumper;
             boolean shotHeld = rightTriggerHeld || leftTriggerHeld || rightBumperHeld || leftBumperHeld;
 
-            if (!shotHeld) {
-                robot.scoring.clearJam();
-            } else if (!robot.scoring.isBusy()) {
+            if (shotHeld && !robot.scoring.isBusy()) {
                 if (rightTriggerHeld) {
                     robot.scoring.fire(RobotConstants.SHOT_RIGHT_TRIGGER + velocityTrim);
                 } else if (leftTriggerHeld) {

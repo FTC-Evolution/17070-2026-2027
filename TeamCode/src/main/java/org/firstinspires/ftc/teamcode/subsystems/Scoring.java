@@ -12,8 +12,7 @@ public class Scoring {
     public enum State {
         IDLE,
         SPIN_UP,
-        FEEDING,
-        JAMMED
+        FEEDING
     }
 
     private final Shooter shooter;
@@ -48,15 +47,9 @@ public class Scoring {
                 }
                 break;
             case FEEDING:
-                if (indexer.isStalled()) {
-                    // jammed: stop feeding so the motor doesn't burn, wait for the driver to let go
-                    stop();
-                    state = State.JAMMED;
-                } else if (timer.seconds() >= RobotConstants.FEED_SECONDS) {
+                if (timer.seconds() >= RobotConstants.FEED_SECONDS) {
                     stop();
                 }
-                break;
-            case JAMMED:
                 break;
             case IDLE:
             default:
@@ -67,16 +60,7 @@ public class Scoring {
     public void stop() {
         indexer.stop();
         shooter.stop();
-        if (state != State.JAMMED) {
-            state = State.IDLE;
-        }
-    }
-
-    // call after the jammed shot is over (button released) to allow firing again
-    public void clearJam() {
-        if (state == State.JAMMED) {
-            state = State.IDLE;
-        }
+        state = State.IDLE;
     }
 
     public boolean isBusy() {

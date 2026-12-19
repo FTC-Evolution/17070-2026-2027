@@ -30,9 +30,6 @@ public final class RobotConstants {
     public static final double SPIN_UP_TIMEOUT_SECONDS = 2.0;
     public static final double FEED_SECONDS = 1.0;
 
-    // A powered intake/indexer motor drawing this much current is jammed
-    public static final double STALL_CURRENT_AMPS = 4.0;
-
     // Autonomous
     public static final double PATH_TIMEOUT_SECONDS = 5.0;
 }
